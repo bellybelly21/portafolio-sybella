@@ -10,6 +10,17 @@ export interface Project {
   }
   
   const rawProyectos: Project[] = [
+    {
+      id: 6,
+      title: "StockHub ERP: Sistema de gestión e inventario",
+      categories: ["Fullstack", "DevOps", "UX/UI"],
+      date: "Oct - Dic 2026",
+      tags: ["Fullstack", "Backend", "DevOps"],
+      logo: "/proyectos/6-logo-stockhub.png",
+      image: "/proyectos/6-preview-stockhub.webp",
+      slug: "/proyectos/stockhub-erp"
+    },
+    
     { 
         id: 1, 
         title: "Redefinición del ecosistema digital InGe!", 

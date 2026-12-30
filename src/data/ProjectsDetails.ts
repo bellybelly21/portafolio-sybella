@@ -327,5 +327,69 @@ export const proyectosDetalle: Record<string, ProjectDetail> = {
           p2: "Hacer UI/UX en una agencia de marketing te obliga a convertirte en una navaja suiza: investigas, diseñas, redactas copys y peleas contra los tiempos de producción. El aprendizaje técnico y la versatilidad que gané son invaluables, pero confirmar que gran parte del esfuerzo intelectual se pierda por decisiones ajenas al diseño te deja claro que el modelo de agencia, al menos para este tipo de procesos profundos, simplemente no funciona. Gracias por leer."
         }
       ]
+    },
+  "stockhub-erp": {
+  title: "StockHub ERP: Sistema de gestión e inventario",
+  slug: "/proyectos/stockhub-erp",
+  categories: ["Fullstack", "DevOps", "UX/UI"],
+  date: "Oct - Dic 2026",
+  descripcion:
+    "Mi proyecto final de Proyecto Integrado en INACAP para titularme como Analista Programador. Un ERP fullstack para centralizar ventas, inventario multi-bodega y operación comercial en tiempo real, con arquitectura pensada para producción, CI/CD automatizado y trazabilidad casi completa.",
+  role: "Desarrolladora Fullstack (backend, arquitectura, DevOps y UI).",
+  mission:
+    "Construir un sistema sólido, desplegado en la nube y con consistencia real.",
+  mainImage: "/proyectos/stockhub/1-preview.webp",
+  sections: [
+    {
+      type: "row-paragraphs-with-image",
+      title: "De proyecto de título a semanas de 8 horas diarias",
+      p1: "StockHub nació como el proyecto final de Proyecto Integrado en INACAP para titularme de Analista Programador. La idea no fue elegida, pero fue bastante cómoda. Al principio era un ERP simple para ventas y control de stock, pero con el tiempo se fue transformando en un sistema más robusto y completo, con bodega multi-sucursal, reportes y trazabilidad de movimientos.",    
+      p2: "Fueron meses bien intensos, de esos de sentarse 8 horas al día a avanzar, romper cosas, arreglarlas y volver a probar. En ese camino me apoyé harto en Gemini y Claude para destrabar dudas técnicas, revisar lógica y ordenar la documentación, siempre metiendo mano y entendiendo por qué funcionaba cada cosa.",
+      image: "/proyectos/stockhub/dashboard.webp"
+    },
+    {
+      type: "col-paragraphs-with-image",
+      title: "El salto al backend de verdad",
+      p1: "Si hay algo que me llevo de StockHub es que aquí aprendí backend en serio. Armé una API REST en Node.js, Express y TypeScript conectada a PostgreSQL mediante Prisma ORM, cuidando especialmente el control de stock bajo concurrencia para evitar las famosas condiciones de carrera cuando dos cajas venden lo mismo al mismo tiempo.",
+      p2: "También implementamos un Kardex inmutable para dejar trazabilidad auditable de cada movimiento, autenticación stateless con JWT y Refresh Tokens, control de acceso por roles y revocación inmediata de sesiones. En el frontend, React, Vite y TypeScript nos dieron una interfaz rápida y ordenada para caja, bodega y reportería con exportación a Excel (.xlsx).",
+      boldText:
+        "Y también tuve que aprender a hacer diagramas.",
+      image: "/proyectos/stockhub/arquitectura.webp"
+    },
+    {
+      type: "col-paragraphs-with-list",
+      title: "DevOps, CI/CD y la magia del despliegue",
+      p1: "Para que el proyecto se sintiera como un entorno real de trabajo, separamos los entornos en Railway (QA y Producción) con bases de datos PostgreSQL aisladas y bloqueamos los push directos a main. Todo corre con 3 workflows automatizados en GitHub Actions:",
+      items: [
+        "Deploy App to Railway: Corre validaciones de compilación (ci-checks), despliega backend y frontend a QA tras cada push, y exige aprobación manual en el PR de promoción antes de tocar Producción.",
+        "Load Testing con Apache JMeter: Se dispara automáticamente después de cada deploy exitoso en QA contra el servidor de pruebas.",
+        "Respaldo cifrado de BD: Un cronjob cada 8 horas que saca un pg_dump sobre SSL, lo cifra en 7-Zip con AES-256 y lo firma con sha256sum para tener respaldos reales. Esto sería únicamente para un caso de respaldos públicos en github, pero en producción se haría sobre un bucket privado en S3 o similar." 
+      ],
+      images: [
+        "/proyectos/stockhub/railway.webp",
+        "/proyectos/stockhub/workflows.webp"
+      ]
+    },
+    {
+      type: "col-paragraphs-simple",
+      title: "Despliegues en Railway y Vercel (y su cuota de dolores de cabeza)",
+      p1: "Aprender a desplegar fue otro mundo. Ya tenía experiencia en DevOps porque este portafolio pasó por varias apps antes de llegar a CloudFlare. Pero configurar variables de entorno separadas, manejar secretos sin filtrarlos al repo, entender por qué un build pasa en local pero se cae en la nube y dejar los health checks andando tomó su buen par de cafecitos.",
+      p2: "Además, para que cualquiera pueda probar la app sin depender del servidor ni levantar una base de datos, armé una rama aislada llamada demo y la desplegué en Vercel. Funciona con un almacén de datos en memoria que simula ventas en POS, alertas de stock crítico, lectura de códigos de barras y un botón de 'Reiniciar demo' en un clic. Sirvió para la presentación final del ramo.",
+    },
+    {
+      type: "col-paragraphs-triple",
+      title: "Documentación, pruebas y lo que me llevo",
+      p1: "Como buen proyecto grande, dejar todo en la cabeza no era opción. Mantuvimos una Wiki en GitHub bien completa: guía de inicio rápido, arquitectura de componentes, esquema Prisma, referencia de API REST, resultados de pruebas de carga y hasta runbooks de contingencia para restaurar la BD o rotar secretos. Además, llevé el control de los dos tableros en GitHub Projects, el de backlog y el de mantención, estando bien pendiente de mover cada tarea, priorizar arreglos y avanzar en orden para que nada quedara en el aire.",
+      p2: "Cierro esta etapa cansada pero feliz. StockHub me enseñó a pensar como desarrolladora de verdad: no solo a que el código compile, sino a desplegarlo bien, probarlo bajo carga, respaldarlo y documentarlo para que otra persona pueda entenderlo sin sufrir. Auque debe estar tapado en errores y cosas que mejorar, me siento orgullosa de lo que logré en este proyecto.",
+      boldText:
+        "Revisa el repositorio y la Wiki completa en: github.com/bellybelly21/stockhub",
+      images: [
+        "/proyectos/stockhub/project.webp",
+        "/proyectos/stockhub/repo.webp",
+        "/proyectos/stockhub/wiki.webp"
+      ]
     }
+  ]
+}
+
 };

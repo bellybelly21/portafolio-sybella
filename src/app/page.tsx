@@ -13,7 +13,7 @@ const proyectosDestacados = proyectosData.slice(0, 5);
 const pillars = [
   { Icon: SplinePointer, title: "UX/UI\nDesigner" },
   { Icon: Brush, title: "Graphic\nDesigner" },
-  { Icon: CodeXml, title: "Frontend Dev\nto Fullstack" },
+  { Icon: CodeXml, title: "Fullstack \nDev" },
   { Icon: Target, title: "Performance\nEnthusiast" },
 ];
 
@@ -35,7 +35,7 @@ export default function Home() {
             Mi nombre es
           </span>
           <span className="relative inline-block w-full pb-4 md:pb-14">
-            <span className="text-black font-bold text-[clamp(3rem,9vw,16rem)] leading-[1.26] relative z-10 block text-center md:text-left">
+            <span className="text-black font-bold text-[clamp(3rem,8.78vw,16rem)] leading-[1.26] relative z-10 block text-center md:text-left">
               Sybella Sandoval
             </span>
           </span>
